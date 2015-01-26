@@ -34,11 +34,116 @@ Get the current drive value of the pin (what would be driven if the pin were an 
 
 #### storm.io.set_pull(mode, pin1, pin2 ... ) -> nil
 
-    mode := {storm.io.PULL_{NONE, UP, DOWN, KEEP}}
+    mode := storm.io.PULL_{NONE, UP, DOWN, KEEP}
     pin := {storm.io.D{0..13}, storm.io.A{0..5}}
 
 Activate internal pullup/pulldown current sources. These are useful for lightly driving a line, often with buttons or keypads.
 
-## TODO
+### storm.io.watch_single(transition, pin, callback) -> handle
 
-There are many more functions, this is a work in progress
+    transition := storm.io.{RISING, FALLING, CHANGE}
+    pin := {storm.io.D{0..13}, storm.io.A{0..5}}
+    callback := function() -> nil
+
+Bind the given callback to be executed when the transition occurs on the pin. As soon as the callback is invoked, it will be deregistered, so it will only be invoked once. The handle can be used to cancel the callback before it occurs, but should be discarded as soon as the callback has occurred. It is an error to invoke cancel_watch() on a handle when the callback has been invoked.
+
+### storm.io.watch_all(transition, pin, callback) -> handle
+
+    transition := storm.io.{RISING, FALLING, CHANGE}
+    pin := {storm.io.D{0..13}, storm.io.A{0..5}}
+    callback := function() -> nil
+
+Bind the given callback to be executed whenever the transition occurs on the pin. Unlike watch_single(), the binding will persist until cancel_watch() is invoked on the returned handle.
+
+### storm.io.cancel_watch(handle) -> nil
+
+    handle := a return value from storm.io.watch_{single, all}
+
+Cancel the watch binding associated with handle. It is an error to invoke this function more than once on a given handle, or to invoke it on a handle associated with an already invoked callback bound with watch_single()
+
+## STORM.OS
+
+### storm.os.invokePeriodically(interval, function, arg0, arg1, arg2 ... argN) -> handle
+
+    interval := timer ticks (positive integer)
+    function := function(...) -> nil
+    argX := any
+
+Every interval ticks, invoke the given function with the given arguments. The arguments are an optimisation as less memory is required to store these arguments than to store a closure that curries the target function. The returned handle can be passed to storm.os.cancel()
+
+### storm.os.invokeLater(delay, function, arg0, arg1, arg2 ... argN) -> handle
+
+    delay := timer ticks (positive integer)
+    function := function(...) -> nil
+    argX := any
+
+In delay ticks, invoke the given function with the given arguments. The arguments are an optimisation as less memory is required to store these arguments than to store a closure that curries the target function. The returned handle can be passed to storm.os.cancel(). It is an error to pass the handle for an already invoked function to storm.os.cancel()
+
+### storm.os.cancel(handle) -> nil
+
+    handle := a return value from storm.os.invoke{Later, Periodically}
+
+Cancel a deferred function invocation. It is an error to cancel a handle more than once, or to cancel a handle returned from invokeLater after the invocation has occurred. 
+
+### storm.os.now(shift) -> number
+
+    shift := storm.os.SHIFT_{0, 16, 48}
+
+The kernel maintains an 80 bit uptime counter. This function allows 32 bit sections of this counter to be obtained. Note that negative values are possible, as storm_elua treats all numbers as signed 32 bit integers, even when the returned slice is unsigned. Please ensure your arithmetic caters for this. To convert the uptime counter value into units of wall time, you can divide it by one of storm.os.{MILLISECOND, SECOND, MINUTE, HOUR}.
+
+### storm.os.run_callback() -> nil
+
+This function is for internal use and you should not need to use it. This tells the kernel to inject a callback invocation stack frame onto the current stack and branch to it. If no callbacks are waiting to be executed, the function returns execution to the payload.
+
+### storm.os.wait_callback() -> nil
+
+This function is for internal use and you should not need to use it. This tells the kernel to inject a callback invocation stack frame onto the current stack and branch to it. If no callbacks are waiting to be executed, the processor will enter a sleep mode until a callback is ready for execution.
+
+### storm.os.kyield() -> nil
+
+The current configuration of the kernel is tickless with cooperative preemption. This means that if a payload is executing a large section of code with no syscalls in it, it can starve the kernel of execution cycles. This function is noop syscall that can be inserted into such code to allow the kernel to execute.
+
+### storm.os.stormshell(text) -> nil
+
+    text := lua code
+
+This adds text to the stormshell buffer. If the buffer represents a complete lua chunk, it will be compiled and evaluated in the invoking context. Note that the chunk is isolated, locals within the chunk will not be available after the chunk finishes executing.
+
+### storm.os.read_stdin(callback) -> nil
+
+    callback := function(text) -> nil
+
+Register a callback to be executed as soon as text is available on stdin. Note that stdin is _not_ line buffered. The callback is deregistered as soon as it is invoked. It is an error to have more than one callback registered at a time.
+
+### storm.os.nodeid() -> uint16
+
+Return the serial number of the node.
+
+## STORM.NET
+
+### storm.net.udpsocket(port, callback) -> socket
+
+    port := uint16
+    callback := function(payload, srcip, srcport) -> nil
+
+Create a new AF_INET6 SOCK_DGRAM socket and bind it to the given port. If any traffic arrives for the given port, the callback will be invoked with the payload, source ip address (in text form) and source port. The returned socket handle can be used for sending traffic or closing the port.
+
+### storm.net.close(socket) -> nil
+
+    socket := a return value from storm.net.udpsocket()
+
+Close the given socket. No more traffic will be delivered to the sockets callback after closing and it is an error to send traffic using the socket after closing. It is an error to close a socket more than once.
+
+### storm.net.sendto(socket, payload, address, destport) -> number
+
+    socket := a return value from storm.net.udpsocket()
+    payload := a binary string
+    address := an ipv6 address in human readable form
+    destport := uint16
+
+Send a packet on the given socket, to the given ip address and port. Returns 1 on success, 0 on failure. Success does not imply successful delivery, just that the transmission was attempted. Failure usually indicates that you attempted to send a packet before the kernel had a chance to send the previous packet.
+
+## STORM.ARRAY
+
+### storm.array.create()
+## TODO
