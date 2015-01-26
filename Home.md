@@ -9,14 +9,14 @@ These functions are used for manipulating gpio pins
 #### storm.io.set_mode(direction, pin1, pin2, pin3 ... ) -> nil
 
     direction := storm.io.{INPUT, OUTPUT}
-    pin := {storm.io.D{0..13}, storm.io.A{0..5}}
+    pin := {storm.io.D{0..13}, storm.io.A{0..5}, storm.io.GP0}
 
 This sets the direction of a pin. There is no default direction of a pin, so you should not assume that a pin will have a particular direction upon boot (although it is most often input).
 
 #### storm.io.set(value, pin1, pin2, pin3 ... ) -> nil
 
     value := {0, 1, storm.io.TOGGLE}
-    pin := {storm.io.D{0..13}, storm.io.A{0..5}}
+    pin := {storm.io.D{0..13}, storm.io.A{0..5}, storm.io.GP0}
 
 For an output pin, set it high(1) or low(0).
 
@@ -28,7 +28,7 @@ Get the schmitt trigger filtered value of a pin. This only works if the pin is a
 
 #### storm.io.getd(pin1, pin2, pin3 ... ) -> val1, val2, val3 ...
 
-    pin := {storm.io.D{0..13}, storm.io.A{0..5}}
+    pin := {storm.io.D{0..13}, storm.io.A{0..5}, storm.io.GP0}
 
 Get the current drive value of the pin (what would be driven if the pin were an output).
 
