@@ -145,5 +145,63 @@ Send a packet on the given socket, to the given ip address and port. Returns 1 o
 
 ## STORM.ARRAY
 
-### storm.array.create()
-## TODO
+#### storm.array.create(ncount, type) -> arr object
+
+    ncount := the number of elements (up to a max of 4KB)
+    type := storm.array.{UINT8, INT8, UINT16, INT16, INT32}
+
+Create a new array with the given type. If type is not specified it defaults to INT32.
+
+#### arr:set(index, value) -> nil
+
+    index := number >= 1
+    value := number
+
+Set an index in the array.
+
+#### arr:get(index) -> number
+
+    index := number
+
+Get a value from the array
+
+#### arr:get_as(type, byte_index)
+
+    type := storm.array.{UINT8, INT8, UINT16, INT16, INT32}
+    byte_index := offset in bytes (not count) **STARTING FROM ZERO**
+
+This is used to cast a slice of bytes in the array to a different number type (useful for unpacking stuff from i2c or spi transactions)
+
+#### arr:set_as(type, byte_index)
+
+    type := storm.array.{UINT8, INT8, UINT16, INT16, INT32}
+    byte_index := offset in bytes (not count) **STARTING FROM ZERO**
+
+This is used to write a slice of bytes in the array as different number type (useful for packing stuff for i2c or spi transactions)
+
+#### arr:get_length() -> number
+
+Get the length of the array in number of elements
+
+## STORM.I2C
+
+#### storm.i2c.write(address, flags, array, callback) -> nil
+
+    address := storm.i2c.{INT, EXT) + bus address
+    flags := combination of storm.i2c.{START, RSTART, ACKLAST, STOP}
+    array := a storm.array array of uint8's that is the transaction length
+    callback := function(status) -> nil
+        status := storm.i2c.{OK, ARBLST, ANACK, DNACK, ERR}
+
+Perform a write transaction on the given port, to the given address, with the given contents. callback is invoked upon completion (successful or not). It is an error to call i2c.write() while another read() or write() is active.
+
+#### storm.i2c.read(address, flags, array, callback) -> nil
+
+    address := storm.i2c.{INT, EXT) + bus address
+    flags := combination of storm.i2c.{START, RSTART, ACKLAST, STOP}
+    array := a storm.array array of uint8's that is the transaction length
+    callback := function(status, array) -> nil
+        status := storm.i2c.{OK, ARBLST, ANACK, DNACK, ERR}
+        array := the same array passed to read()
+
+Perform a read transaction on the given port, to the given address, into the given array. callback is invoked upon completion (successful or not). It is an error to call i2c.read() while another read() or write() is active.
