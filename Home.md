@@ -119,6 +119,22 @@ Register a callback to be executed as soon as text is available on stdin. Note t
 
 Return the serial number of the node.
 
+#### storm.os.getmac() -> array
+
+Returns the MAC address of the node as a length-6 Lua array of integers.
+
+#### storm.os.getmacstring() -> string
+
+Returns the MAC address of the node as a string formatted as "XX:XX:XX:XX:XX:XX"
+
+#### storm.os.getipaddr() -> array
+
+Returns the global IPv6 address of the node as a length-16 Lua array of integers.
+
+#### storm.os.getipaddrstring() -> string
+
+Returns the global IPv6 address of the node as a string formatted as "XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX"
+
 ## STORM.NET
 
 #### storm.net.udpsocket(port, callback) -> socket
