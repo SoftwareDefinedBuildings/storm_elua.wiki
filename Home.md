@@ -183,17 +183,17 @@ Get a value from the array
 
 #### arr:get_as(type, byte_index)
 
-    type := storm.array.{UINT8, INT8, UINT16, INT16, INT32}
+    type := storm.array.{UINT8, INT8, UINT16, UINT16_BE, INT16, INT16_BE, INT32, INT32_BE}
     byte_index := offset in bytes (not count) **STARTING FROM ZERO**
 
-This is used to cast a slice of bytes in the array to a different number type (useful for unpacking stuff from i2c or spi transactions)
+This is used to cast a slice of bytes in the array to a different number type (useful for unpacking stuff from i2c or spi transactions). The _BE types are big endian.
 
 #### arr:set_as(type, byte_index)
 
-    type := storm.array.{UINT8, INT8, UINT16, INT16, INT32}
+    type := storm.array.{UINT8, INT8, UINT16, UINT16_BE, INT16, INT16_BE, INT32, INT32_BE}
     byte_index := offset in bytes (not count) **STARTING FROM ZERO**
 
-This is used to write a slice of bytes in the array as different number type (useful for packing stuff for i2c or spi transactions)
+This is used to write a slice of bytes in the array as different number type (useful for packing stuff for i2c or spi transactions). The _BE types are big endian.
 
 #### arr:get_length() -> number
 
