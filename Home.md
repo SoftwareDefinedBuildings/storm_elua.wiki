@@ -207,7 +207,7 @@ Get the length of the array in number of elements
     flags := combination of storm.i2c.{START, RSTART, ACKLAST, STOP}
     array := a storm.array array of uint8's that is the transaction length
     callback := function(status) -> nil
-        status := storm.i2c.{OK, ARBLST, ANACK, DNACK, ERR}
+        status := storm.i2c.{OK, ARBLST, ANAK, DNAK, ERR}
 
 Perform a write transaction on the given port, to the given address, with the given contents. callback is invoked upon completion (successful or not). It is an error to call i2c.write() while another read() or write() is active.
 
@@ -217,7 +217,7 @@ Perform a write transaction on the given port, to the given address, with the gi
     flags := combination of storm.i2c.{START, RSTART, ACKLAST, STOP}
     array := a storm.array array of uint8's that is the transaction length
     callback := function(status, array) -> nil
-        status := storm.i2c.{OK, ARBLST, ANACK, DNACK, ERR}
+        status := storm.i2c.{OK, ARBLST, ANAK, DNAK, ERR}
         array := the same array passed to read()
 
 Perform a read transaction on the given port, to the given address, into the given array. callback is invoked upon completion (successful or not). It is an error to call i2c.read() while another read() or write() is active.
