@@ -221,3 +221,36 @@ Perform a write transaction on the given port, to the given address, with the gi
         array := the same array passed to read()
 
 Perform a read transaction on the given port, to the given address, into the given array. callback is invoked upon completion (successful or not). It is an error to call i2c.read() while another read() or write() is active.
+
+## STORM.BL
+
+#### storm.bl.enable(on_ready, on_connection_changed) -> nil
+
+    on_ready := function() -> nil
+    on_connection_changed := function(connected) -> nil
+        connected := bool
+
+Enable the Bluetooth module. This takes some time (up to 2 seconds). When it is done, the on_ready() function will be invoked. Whenever a central device connects to the Firestorm, the on_connection_changed will be invoked with true as a parameter. When the device disconnects, it will be invoked with false as a parameter.
+
+#### storm.bl.addservice(uuid) -> svc_handle
+
+    uuid := uint16
+
+Add a Bluetooth Smart Service. The UUID is compressed, so for a given UUID of 0xVVVV the full UUID of the service would be 0000VVVV-0000-1000-8000-00805f9b34fb. The returned handle can be used for adding characteristics. It is an error to add more than one service with the same uuid. It is also an error to add more than 8 services. For services use id's in the range of 0x1000-0x2000.
+
+#### storm.bl.addcharacteristic(svc_handle, uuid, on_write) -> char_handle
+
+    svc_handle := a handle returned from storm.bl.addservice
+    uuid := uint16
+    on_write := function(string)
+
+Add a characteristic to the given service. The UUID is compressed, so for a given UUID of 0xVVVV the full UUID of the service would be 0000VVVV-0000-1000-8000-00805f9b34fb. The returned handle can be used for notifications (setting the value). It is an error to add more than one characteristic with the same uuid. It is also an error to add more than 50 characteristics in total (over all services). The created characteristic will be writable by clients, and the on_write function will be invoked with the new value whenever the characteristic is written to.
+
+#### storm.bl.notify(char_handle, data) -> nil
+
+    char_handle := a handle from storm.bl.addcharacteristic
+    data := a string, less than 24 characters long
+
+Write to a characteristic. Any connected clients that are subscribed to notifications will receive one and any future reads of the characteristic will yield the new value.
+
+
