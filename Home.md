@@ -249,7 +249,7 @@ Add a characteristic to the given service. The UUID is compressed, so for a give
 #### storm.bl.notify(char_handle, data) -> nil
 
     char_handle := a handle from storm.bl.addcharacteristic
-    data := a string, less than 24 characters long
+    data := a string, less than 20 characters long
 
 Write to a characteristic. Any connected clients that are subscribed to notifications will receive one and any future reads of the characteristic will yield the new value.
 
