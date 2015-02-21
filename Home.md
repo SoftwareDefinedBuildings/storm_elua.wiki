@@ -168,6 +168,12 @@ Send a packet on the given socket, to the given ip address and port. Returns 1 o
 
 Create a new array with the given type. If type is not specified it defaults to INT32.
 
+#### storm.array.fromstr(string) -> arr object
+
+    string := a string
+
+Create a new uint8 array from the given string. Can be useful for decoding packet payloads.
+
 #### arr:set(index, value) -> nil
 
     index := number >= 1
