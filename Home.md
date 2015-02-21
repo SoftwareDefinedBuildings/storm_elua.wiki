@@ -230,13 +230,14 @@ Perform a read transaction on the given port, to the given address, into the giv
 
 ## STORM.BL
 
-#### storm.bl.enable(on_ready, on_connection_changed) -> nil
+#### storm.bl.enable(adv_data, on_ready, on_connection_changed) -> nil
 
+    adv_data := string less than 20 bytes
     on_ready := function() -> nil
     on_connection_changed := function(connected) -> nil
         connected := bool
 
-Enable the Bluetooth module. This takes some time (up to 2 seconds). When it is done, the on_ready() function will be invoked. Whenever a central device connects to the Firestorm, the on_connection_changed will be invoked with true as a parameter. When the device disconnects, it will be invoked with false as a parameter.
+Enable the Bluetooth module. This takes some time (up to a second). When it is done, the on_ready() function will be invoked. Whenever a central device connects to the Firestorm, the on_connection_changed will be invoked with true as a parameter. When the device disconnects, it will be invoked with false as a parameter. The advertisement data will be available in the advertisement and can be used to disambiguate devices.
 
 #### storm.bl.addservice(uuid) -> svc_handle
 
