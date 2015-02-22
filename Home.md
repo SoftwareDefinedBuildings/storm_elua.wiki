@@ -251,7 +251,7 @@ Add a Bluetooth Smart Service. The UUID is compressed, so for a given UUID of 0x
     uuid := uint16
     on_write := function(string)
 
-Add a characteristic to the given service. The UUID is compressed, so for a given UUID of 0xVVVV the full UUID of the service would be 0000VVVV-0000-1000-8000-00805f9b34fb. The returned handle can be used for notifications (setting the value). It is an error to add more than one characteristic with the same uuid. It is also an error to add more than 50 characteristics in total (over all services). The created characteristic will be writable by clients, and the on_write function will be invoked with the new value whenever the characteristic is written to.
+Add a characteristic to the given service. The UUID is compressed, so for a given UUID of 0xVVVV the full UUID of the service would be 0000VVVV-0000-1000-8000-00805f9b34fb. The returned handle can be used for notifications (setting the value). It is an error to add more than one characteristic with the same uuid. It is also an error to add more than 50 characteristics in total (over all services). The created characteristic will be writable by clients, and the on_write function will be invoked with the new value whenever the characteristic is written to. Note that it is an error to attempt to add a characteristic to a service if it was not the most recently added service.
 
 #### storm.bl.notify(char_handle, data) -> nil
 
