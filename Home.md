@@ -205,6 +205,19 @@ This is used to write a slice of bytes in the array as different number type (us
 
 Get the length of the array in number of elements
 
+#### arr:get_pstring(byteindex) -> string
+
+    byteindex := offset in bytes (not count) **STARTING FROM ZERO**
+
+Get a pascal string from the given byte index. The first byte must be the length of the string, the remaining length bytes may contain nulls.
+
+#### arr:set_pstring(byteindex, string) -> nil
+
+    byteindex := offset in bytes (not count) **STARTING FROM ZERO**
+    string := a string that will fit in the array, shorter than 255 bytes
+
+Put a pascal string at the given byte index. The first byte will be the length of the string, the remaining length bytes may contain nulls.
+
 ## STORM.I2C
 
 #### storm.i2c.write(address, flags, array, callback) -> nil
@@ -259,4 +272,3 @@ Add a characteristic to the given service. The UUID is compressed, so for a give
     data := a string, less than 20 characters long
 
 Write to a characteristic. Any connected clients that are subscribed to notifications will receive one and any future reads of the characteristic will yield the new value.
-
