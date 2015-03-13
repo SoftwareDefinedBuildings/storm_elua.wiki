@@ -135,6 +135,40 @@ Returns the global IPv6 address of the node as a length-16 Lua array of integers
 
 Returns the global IPv6 address of the node as a string formatted as "XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX"
 
+#### storm.os.addroute(prefix, prefix_len, next_hop, interface) -> error or route index key
+
+Adds an entry to the internal routing table. Packets matching the first `prefix_len` (integer) bytes of the `prefix` (valid IPv6 address as string) will be forwarded to `next_hop` (valid IPv6 address as string) via `interface` (integer). The interface can be one of
+* `storm.os.ROUTE_IFACE_ALL`: all interfaces
+* `storm.os.ROUTE_IFACE_154`: the 802.15.4 interface (radio)
+* `storm.os.ROUTE_IFACE_PPP`: PPP interface -- not needed for most applications
+* `storm.os.ROUTE_IFACE_ETH0`: the ethernet interface (used by border router)
+
+Returns an error or a valid positive key for the routing table entry.
+
+#### storm.os.delroute(route_key) -> error
+
+Removes the entry with the given `route_key` (integer) from the routing table.
+
+#### storm.os.getroute(route_key) -> routing table entry
+
+Retrieves the routing table entry corresponding to `route_key` (integer) and returns it as a Lua table with the following keys:
+
+* `route_key`: the routing table key for this entry
+* `prefix`: the IPv6 address prefix used to match addresses for forwarding
+* `prefixlen`: the length of the prefix used for matching
+* `next_hop`: the forwarding address for addresses that match the prefix
+* `ifindex`: the interface to be forwarded over
+
+#### storm.os.lookuproute(prefix, prefixlen) -> routing table entry
+
+Looks in the routing table for an entry that matches the given `prefix` at the given length `prefixlen`.
+Returns a routing table entry.
+
+#### storm.os.gettable() -> array of routing table entries
+
+Retrieves all entries of the routing table that do not have the `valid` member set to 0. This will return both valid and invalid entries, but not "empty" ones. Returns an array of routing table entries.
+
+
 ## STORM.NET
 
 #### storm.net.udpsocket(port, callback) -> socket
