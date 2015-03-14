@@ -79,6 +79,10 @@ Every interval ticks, invoke the given function with the given arguments. The ar
 
 In delay ticks, invoke the given function with the given arguments. The arguments are an optimisation as less memory is required to store these arguments than to store a closure that curries the target function. The returned handle can be passed to storm.os.cancel(). It is an error to pass the handle for an already invoked function to storm.os.cancel()
 
+#### storm.os.reset() -> noreturn
+
+Performs a full system reset
+
 #### storm.os.cancel(handle) -> nil
 
     handle := a return value from storm.os.invoke{Later, Periodically}
@@ -192,6 +196,10 @@ Close the given socket. No more traffic will be delivered to the sockets callbac
     destport := uint16
 
 Send a packet on the given socket, to the given ip address and port. Returns 1 on success, 0 on failure. Success does not imply successful delivery, just that the transmission was attempted. Failure usually indicates that you attempted to send a packet before the kernel had a chance to send the previous packet.
+
+#### storm.net.stats() -> blipstats
+
+Returns a 20 byte packed string that obeys the pm.storm.attr.blipstats SVCD format structure (see [The SVCD Manifest](https://raw.githubusercontent.com/UCB-IoET/svc/master/manifest.json))
 
 ## STORM.ARRAY
 
