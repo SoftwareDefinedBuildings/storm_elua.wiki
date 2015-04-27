@@ -328,7 +328,6 @@ Transfer the TX buffer, reading into the RX buffer.
 
 #### storm.i2c.write(address, flags, array, callback) -> nil
 
-
     address := storm.i2c.{INT, EXT) + bus address
     flags := combination of storm.i2c.{START, RSTART, ACKLAST, STOP}
     array := a storm.array array of uint8's that is the transaction length
