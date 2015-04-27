@@ -261,9 +261,73 @@ Get a pascal string from the given byte index. The first byte must be the length
 
 Put a pascal string at the given byte index. The first byte will be the length of the string, the remaining length bytes may contain nulls.
 
+## STORM.FLASH
+
+#### storm.flash.write(addr, array, callback) -> nil
+
+    addr := flash address
+    array := a storm array to write
+    callback := () -> nil called when done
+
+Write a sequence of bytes to flash. Note that the sequence cannot cross a page boundary (256 bytes).
+
+#### storm.flash.read(addr, array, callback) -> nil
+
+    addr := flash address
+    array := a storm array to read to
+    callback := () -> nil called when done
+
+Read a sequence of bytes from flash (determined by the length of the array). The sequence CAN cross a page boundary.
+
+## STORM.AES
+
+#### storm.aes.setkey(key) -> nil
+
+    key := string of 32 bytes
+
+Set the key that will be used for subsequent encrypt/decrypt operations
+
+#### storm.aes.encrypt(iv, msg) -> encryptedstring
+
+    iv := initialisation vector of 16 bytes
+    msg := message (multiple of 16 bytes)
+
+Encrypt a message with the given IV and the preset key, return it.
+
+#### storm.aes.decrypt(iv, msg) -> originalmsg
+
+    iv := initialisaton vector of 16 bytes
+    msg := encrypted message
+
+Decrypt the given message with the given IV and preset key, return it.
+
+## STORM.SPI
+
+#### storm.spi.init(mode, baudrate) -> nil
+
+    mode := the SPI mode
+    baudrate := what frequency to run at
+
+Initialise the SPI bus
+
+#### storm.spi.setcs(val) -> nil
+
+    val := 1 or 0
+
+Set the CS line
+
+#### storm.spi.xfer(txarr, rxarr, callback) -> nil
+
+    txarr := the storm array to transmit
+    rxarr := the storm array to receive into
+    callback := called when the transfer is complete
+
+Transfer the TX buffer, reading into the RX buffer.
+
 ## STORM.I2C
 
 #### storm.i2c.write(address, flags, array, callback) -> nil
+
 
     address := storm.i2c.{INT, EXT) + bus address
     flags := combination of storm.i2c.{START, RSTART, ACKLAST, STOP}
